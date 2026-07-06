@@ -1,0 +1,11 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/transfer/transfer"
+  ],
+  "window": {
+    "navigationBarTitleText": "邻聚力",
+    "backgroundColor": "#fff"
+  },
+  "cloud": true
+}
