@@ -1,0 +1,23 @@
+<view class="container">
+  <form bindsubmit="onTransfer">
+    <view class="form-item">
+      <text class="label">接收用户ID</text>
+      <input name="toUserId" placeholder="输入对方用户ID" />
+    </view>
+    <view class="form-item">
+      <text class="label">币种</text>
+      <picker name="currency" value="{{currencyIndex}}" range="{{currencies}}" bindchange="onCurrencyChange">
+        <view class="picker">{{currencies[currencyIndex] || '请选择币种'}}</view>
+      </picker>
+    </view>
+    <view class="form-item">
+      <text class="label">数量</text>
+      <input name="amount" type="digit" placeholder="输入转账数量" />
+    </view>
+    <view class="form-item">
+      <text class="label">备注</text>
+      <input name="note" placeholder="选填，如'周报豁免一次'" />
+    </view>
+    <button form-type="submit" type="primary">转账</button>
+  </form>
+</view>
