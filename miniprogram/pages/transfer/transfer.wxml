@@ -1,0 +1,28 @@
+<view class="container">
+  <view class="header">交易转账</view>
+  <view class="balance">
+    <text>可用余额：{{balance}} {{currency}}</text>
+  </view>
+  <form bindsubmit="handleTransfer">
+    <view class="form-item">
+      <text class="label">接收者OpenID</text>
+      <input name="toOpenId" placeholder="输入接收者的OpenID" />
+    </view>
+    <view class="form-item">
+      <text class="label">币种</text>
+      <picker bindchange="onCurrencyChange" value="{{currencyIndex}}" range="{{currencies}}">
+        <view class="picker">{{currencies[currencyIndex] || '请选择币种'}}</view>
+      </picker>
+    </view>
+    <view class="form-item">
+      <text class="label">金额</text>
+      <input name="amount" type="digit" placeholder="输入转账金额" />
+    </view>
+    <view class="form-item">
+      <text class="label">备注</text>
+      <input name="remark" placeholder="可选备注" />
+    </view>
+    <button type="primary" formType="submit">确认转账</button>
+  </form>
+  <view wx:if="{{result}}" class="result">{{result}}</view>
+</view>
