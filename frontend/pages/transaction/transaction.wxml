@@ -1,0 +1,35 @@
+<view class="container">
+  <form bindsubmit="handleTransfer">
+    <view class="form-item">
+      <text>接收方ID</text>
+      <input name="toId" placeholder="输入用户ID" />
+    </view>
+    <view class="form-item">
+      <text>币种</text>
+      <picker mode="selector" range="{{currencies}}" bindchange="onCurrencyChange">
+        <view class="picker">{{selectedCurrency || '选择币种'}}</view>
+      </picker>
+    </view>
+    <view class="form-item">
+      <text>数量</text>
+      <input name="amount" type="number" placeholder="输入数量" />
+    </view>
+    <view class="form-item">
+      <text>备注</text>
+      <input name="memo" placeholder="可添加备注" />
+    </view>
+    <button type="primary" form-type="submit">转账</button>
+  </form>
+
+  <view class="divider"></view>
+  <view class="section">
+    <text class="section-title">交易记录</text>
+    <scroll-view scroll-y class="history-list">
+      <view wx:for="{{history}}" wx:key="_id" class="history-item">
+        <text>{{item.from}} → {{item.to}} | {{item.currency}} {{item.amount}}</text>
+        <text class="memo">{{item.memo}}</text>
+        <text class="time">{{item.timestamp}}</text>
+      </view>
+    </scroll-view>
+  </view>
+</view>
