@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>权益商城</title>
+  <script src="https://cdn.jsdelivr.net/npm/vue@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/axios@0.21.1/dist/axios.min.js"></script>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; }
+    .good-item { border: 1px solid #ddd; padding: 10px; margin-bottom: 10px; }
+    .good-title { font-weight: bold; }
+    .error { color: red; }
+    .success { color: green; }
+  </style>
+</head>
+<body>
+  <div id="app">
+    <h1>权益商城</h1>
+    <div>
+      <h3>我的地址（测试）</h3>
+      <input v-model="myAddress" placeholder="输入钱包地址">
+      <button @click="checkBalance">查询余额</button>
+      <span>余额: {{myBalance}}</span>
+    </div>
+    <hr>
+    <h2>上架商品</h2>
+    <form @submit.prevent="addGood">
+      标题: <input v-model="newGoodTitle" required><br>
+      描述: <textarea v-model="newGoodDesc"></textarea><br>
+      价格 (DNP): <input type="number" v-model="newGoodPrice" required><br>
+      <button type="submit">上架</button>
+    </form>
+    <p v-if="addMsg" :class="{error: addError}">{{addMsg}}</p>
+    <hr>
+    <h2>商品列表</h2>
+    <div v-for="good in goods" :key="good._id" class="good-item">
+      <div class="good-title">{{good.title}}</div>
+      <div>{{good.description}}</div>
+      <div>价格: {{good.price}} {{good.currency}}</div>
+      <div>卖家: {{good.seller.address}}</div>
+      <button @click="buyGood(good._id)">购买</button>
+    </div>
+    <p v-if="buyMsg" :class="{error: buyError}">{{buyMsg}}</p>
+  </div>
+
+  <script>
+    new Vue({
+      el: '#app',
+      data: {
+        myAddress: 'user1',
+        myBalance: null,
+        goods: [],
+        newGoodTitle: '',
+        newGoodDesc: '',
+        newGoodPrice: 10,
+        addMsg: '',
+        addError: false,
+        buyMsg: '',
+        buyError: false
+      },
+      mounted() {
+        this.fetchGoods();
+        this.checkBalance();
+      },
+      methods: {
+        async fetchGoods() {
+          try {
+            const res = await axios.get('/api/goods');
+            this.goods = res.data.data;
+          } catch (e) {
+            console.error(e);
+          }
+        },
+        async checkBalance() {
+          try {
+            const res = await axios.get(`/api/users/${this.myAddress}/balance`);
+            this.myBalance = res.data.data.balance;
+          } catch (e) {
+            this.myBalance = '用户不存在，请先注册';
+          }
+        },
+        async addGood() {
+          try {
+            const res = await axios.post('/api/goods', {
+              sellerAddress: this.myAddress,
+              title: this.newGoodTitle,
+              description: this.newGoodDesc,
+              price: Number(this.newGoodPrice)
+            });
+            this.addMsg = '上架成功！';
+            this.addError = false;
+            this.newGoodTitle = '';
+            this.newGoodDesc = '';
+            this.newGoodPrice = 10;
+            this.fetchGoods();
+          } catch (e) {
+            this.addMsg = e.response.data.error;
+            this.addError = true;
+          }
+        },
+        async buyGood(goodId) {
+          try {
+            const res = await axios.post(`/api/goods/${goodId}/buy`, {
+              buyerAddress: this.myAddress
+            });
+            this.buyMsg = '购买成功！余额: ' + res.data.data.newBalance;
+            this.buyError = false;
+            this.myBalance = res.data.data.newBalance;
+            this.fetchGoods();
+          } catch (e) {
+            this.buyMsg = e.response.data.error;
+            this.buyError = true;
+          }
+        }
+      }
+    });
+  </script>
+</body>
+</html>
