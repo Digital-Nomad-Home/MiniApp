@@ -1,0 +1,33 @@
+{
+  "goods": [
+    {
+      "id": "sample-1",
+      "name": "数字游民指南电子书",
+      "description": "一本全面的远程工作指南",
+      "price": {
+        "amount": 50,
+        "currency": "DNP"
+      },
+      "type": "physical",
+      "sellerId": "seller1",
+      "sellerName": "李思颖",
+      "status": "active",
+      "createdAt": "2025-01-01T00:00:00.000Z"
+    },
+    {
+      "id": "sample-2",
+      "name": "个人咨询服务",
+      "description": "30分钟视频咨询，主题：数字游民生活",
+      "price": {
+        "amount": 100,
+        "currency": "DNP"
+      },
+      "type": "service",
+      "sellerId": "seller2",
+      "sellerName": "王五",
+      "status": "active",
+      "createdAt": "2025-01-02T00:00:00.000Z"
+    }
+  ],
+  "orders": []
+}
